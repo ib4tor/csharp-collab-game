@@ -1,0 +1,6 @@
+True
+1
+True
+Bilet wydany.
+False
+0
