@@ -57,8 +57,56 @@ public class Gra {
     }
 
     void Start() {
+        pokoj = 1;
+        energia = energiaPoczatkowa;
+        karta = false;
+        bezpiecznik = false;
+        zasilanie = false;
+        koniec = false;
+        wygrana = false;
         dziennikWypraw.Reset();
     }
 
+    public WynikOperacji Idz(string? kierunek) {
+        if (kierunek != "lewo" && kierunek != "prawo") {
+            return;
+        }
+        if (koniec) {
+            Console.WriteLine("Koniec gry");
+            return;
+        }
+        int nastepnyPokoj = pokoj;
+        if (kierunek == "prawo") {
+            nastepnyPokoj += 1;
+        } else if (kierunek == "lewo") {
+            nastepnyPokoj -= 1;
+        } else {
+            Console.WriteLine("Nieznany kierunek, stoisz w miejscu");
+            return;
+        }
+        if (kierunek == "góra" || kierunek == "dół" || nastepnyPokoj == 5 && kierunek == "prawo" || nastepnyPokoj == 0 && kierunek == "lewo") {
+            Console.WriteLine("Udzerzyłeś w ściane!!! Energia nie zostala zabrana.");
+            return;
+        }
+        pokoj = nastepnyPokoj;
 
+        if (dziennikWypraw.CzyOdwiedzono(pokoj) == false) {
+            if (dziennikWypraw.IloscOdkrytych() == "1/4") {
+                Console.WriteLine("To już Twój drugi odkryty pokój. Robisz postępy!");
+            } else if (dziennikWypraw.IloscOdkrytych() == "2/4") {
+                Console.WriteLine("Masz już 3 odkryte pokoje. Został ostatni!");
+            } else if (dziennikWypraw.IloscOdkrytych() == "3/4") {
+                Console.WriteLine("Gratulacje! Znasz już całą mapę.");
+            }
+        }
+
+        dziennikWypraw.Odwiedz(pokoj);
+        dziennikWypraw.DodajWpis($"Wykonano ruch w {kierunek}");
+    }
+
+    public WynikOperacji Akcja(string? co) {
+        if (co != "karta" && co != "bezpiecznik" && co != "napraw" && co != "wyjdz") {
+            return;
+        }
+    }
 }
