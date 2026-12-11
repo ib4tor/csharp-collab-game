@@ -11,6 +11,7 @@ public class Gra {
 
     private string[] pokoje = { "Recepcja", "Magazyn", "Serwerownia", "Wyjscie" };
     DziennikWypraw dziennikWypraw = new DziennikWypraw();
+    WynikOperacji wynikOperacji = new WynikOperacji(false, "");
     public Gra(int energiaPoczatkowa = 10) {
         if (energiaPoczatkowa < 1) energiaPoczatkowa = 10;
         Start();
@@ -69,24 +70,21 @@ public class Gra {
 
     public WynikOperacji Idz(string? kierunek) {
         if (kierunek != "lewo" && kierunek != "prawo") {
-            return;
+            return new WynikOperacji(false, "Nieprawidłowy kierunek!! Energia nie została zabrana.");
         }
         if (koniec) {
             Console.WriteLine("Koniec gry");
-            return;
+            // return;
         }
         int nastepnyPokoj = pokoj;
         if (kierunek == "prawo") {
             nastepnyPokoj += 1;
         } else if (kierunek == "lewo") {
             nastepnyPokoj -= 1;
-        } else {
-            Console.WriteLine("Nieznany kierunek, stoisz w miejscu");
-            return;
         }
-        if (kierunek == "góra" || kierunek == "dół" || nastepnyPokoj == 5 && kierunek == "prawo" || nastepnyPokoj == 0 && kierunek == "lewo") {
+        if (nastepnyPokoj == 5 && kierunek == "prawo" || nastepnyPokoj == 0 && kierunek == "lewo") {
             Console.WriteLine("Udzerzyłeś w ściane!!! Energia nie zostala zabrana.");
-            return;
+            return new WynikOperacji(false, "Nieprawidłowy kierunek!! Energia nie została zabrana.");
         }
         pokoj = nastepnyPokoj;
 
@@ -102,11 +100,10 @@ public class Gra {
 
         dziennikWypraw.Odwiedz(pokoj);
         dziennikWypraw.DodajWpis($"Wykonano ruch w {kierunek}");
+        return new WynikOperacji(true, $"Wykonanu ruch w {kierunek}");
     }
 
-    public WynikOperacji Akcja(string? co) {
-        if (co != "karta" && co != "bezpiecznik" && co != "napraw" && co != "wyjdz") {
-            return;
-        }
+    public bool CzyMoznaIsc(string? kierunek) {
+
     }
 }
