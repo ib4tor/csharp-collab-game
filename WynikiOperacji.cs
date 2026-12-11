@@ -1,5 +1,4 @@
-public class WynikOperacji{
-
+public class WynikOperacji {
     bool UdaloSie { get; }
     string Komunikat { get; }
 
