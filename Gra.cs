@@ -104,16 +104,30 @@ public class Gra {
         return new WynikOperacji(true, $"Wykonanu ruch w {kierunek}");
     }
 
-    // public bool CzyMoznaIsc(string? kierunek) {}
-    
-    public WynikOperacji Akcja(string? co){
-        if(CzyMoznaWykonac(co)){
+    public bool CzyMoznaIsc(string? kierunek) {
+        if (koniec == true) {
+            return false;
+        }
+        if (pokoj == 1 && kierunek != "prawo") {
+            return false;
+        }
+        if (pokoj == 4 && kierunek != "lewo") {
+            return false;
+        }
+        if (kierunek != "prawo" && kierunek != "lewo") {
+            return false;
+        }
+        return true;
+    }
+
+    public WynikOperacji Akcja(string? co) {
+        if (CzyMoznaWykonac(co)) {
             return new WynikOperacji(true, $"Wykonano akcję z {co}");
         }
         return new WynikOperacji(false, $"Nie można wykonać akcji z {co}");
     }
 
-    bool CzyMoznaWykonac(string? co){
+    bool CzyMoznaWykonac(string? co) {
         if (koniec == false) {
             if (co == "karta") {
                 if (pokoj == 1 && karta == false) {
