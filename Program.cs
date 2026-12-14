@@ -13,6 +13,7 @@ int movesCounter = 0;
 string[] pokoje = ["Recepcja", "Magazyn", "Serwerownia", "Wyjscie"];
 
 DziennikWypraw dziennikWypraw = new DziennikWypraw();
+Gra gra = new Gra();
 
 string OcenaEnergii(int wartosc) {
     if (wartosc > MAKS_ENERGIA || wartosc < 0) return "Nieprawidłowa wartość";
@@ -131,17 +132,17 @@ while (true) {
     }
 
     switch (polecenie) {
-        case "start": Start(); break;
+        case "start": gra.Start(); break;
         case "pomoc": Pomoc(); break;
         case "status": Status(); break;
         case "mapa": Mapa(); break;
         case "opis": Rozejrzyj(); break;
-        case "lewo": Idz("lewo"); break;
-        case "prawo": Idz("prawo"); break;
-        case "karta": Akcja("karta"); break;
-        case "bezpiecznik": Akcja("bezpiecznik"); break;
-        case "napraw": Akcja("napraw"); break;
-        case "wyjdz": Akcja("wyjdz"); break;
+        case "lewo": gra.Idz("lewo"); break;
+        case "prawo": gra.Idz("prawo"); break;
+        case "karta": gra.Akcja("karta"); break;
+        case "bezpiecznik": gra.Akcja("bezpiecznik"); break;
+        case "napraw": gra.Akcja("napraw"); break;
+        case "wyjdz": gra.Akcja("wyjdz"); break;
         case "odkrycia": PokazOdkrycia(); break;
         case "dziennik": Dziennik(false); break;
         case "dziennik2": Dziennik(true); break;
@@ -181,18 +182,18 @@ void ZakonczTure() {
 }
 
 void Status() {
-    Console.WriteLine("Pokoj: " + pokoj);
+    Console.WriteLine("Pokoj: " + gra.Pokoj);
     Console.WriteLine("Odkryte pokoje: " + dziennikWypraw.IloscOdkrytych());
     Console.WriteLine("Ilosc krokow: " + movesCounter);
     Console.WriteLine("Energia: " + EnergiaPasek());
     Console.WriteLine(listaPostepu());
     Console.WriteLine(progresPasek());
-    Console.WriteLine("Energia: " + EnergiaPasek() + " - " + OcenaEnergii(energia));
-    Console.WriteLine("Karta: " + karta);
-    Console.WriteLine("Bezpiecznik: " + bezpiecznik);
-    Console.WriteLine("Zasilanie: " + zasilanie);
-    Console.WriteLine("Koniec: " + koniec);
-    Console.WriteLine("Wygrana: " + wygrana);
+    Console.WriteLine("Energia: " + EnergiaPasek() + " - " + OcenaEnergii(gra.Energia));
+    Console.WriteLine("Karta: " + gra.Karta);
+    Console.WriteLine("Bezpiecznik: " + gra.Bezpiecznik);
+    Console.WriteLine("Zasilanie: " + gra.Zasilanie);
+    Console.WriteLine("Koniec: " + gra.Koniec);
+    Console.WriteLine("Wygrana: " + gra.Wygrana);
 }
 
 string NazwaPokoju(int numer) {
@@ -297,15 +298,7 @@ void Idz(string kierunek) {
     }
     pokoj = nastepnyPokoj;
 
-    if (dziennikWypraw.CzyOdwiedzono(pokoj) == false) {
-        if (dziennikWypraw.IloscOdkrytych() == "1/4") {
-            Console.WriteLine("To już Twój drugi odkryty pokój. Robisz postępy!");
-        } else if (dziennikWypraw.IloscOdkrytych() == "2/4") {
-            Console.WriteLine("Masz już 3 odkryte pokoje. Został ostatni!");
-        } else if (dziennikWypraw.IloscOdkrytych() == "3/4") {
-            Console.WriteLine("Gratulacje! Znasz już całą mapę.");
-        }
-    }
+
 
     dziennikWypraw.Odwiedz(pokoj);
     movesCounter += 1;

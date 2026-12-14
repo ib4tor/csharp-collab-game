@@ -79,15 +79,41 @@ public class Gra {
         }
     }
 
+    //     void Status() {
+    //     Console.WriteLine("Pokoj: " + pokoj);
+    //     Console.WriteLine("Odkryte pokoje: " + dziennikWypraw.IloscOdkrytych());
+    //     Console.WriteLine("Ilosc krokow: " + movesCounter);
+    //     Console.WriteLine("Energia: " + EnergiaPasek());
+    //     Console.WriteLine(listaPostepu());
+    //     Console.WriteLine(progresPasek());
+    //     Console.WriteLine("Energia: " + EnergiaPasek() + " - " + OcenaEnergii(energia));
+    //     Console.WriteLine("Karta: " + karta);
+    //     Console.WriteLine("Bezpiecznik: " + bezpiecznik);
+    //     Console.WriteLine("Zasilanie: " + zasilanie);
+    //     Console.WriteLine("Koniec: " + koniec);
+    //     Console.WriteLine("Wygrana: " + wygrana);
+    // }
+
     public WynikOperacji Idz(string? kierunek) {
         if (!CzyMoznaIsc(kierunek)) {
             return new WynikOperacji(false, "Nie można wykonać tego ruchu.");
         }
 
+
         int nastepnyPokoj = kierunek == "prawo" ? pokoj + 1 : pokoj - 1;
         pokoj = nastepnyPokoj;
+        if (dziennikWypraw.CzyOdwiedzono(pokoj) == false) {
+            if (dziennikWypraw.IloscOdkrytych() == "1/4") {
+                Console.WriteLine("To już Twój drugi odkryty pokój. Robisz postępy!");
+            } else if (dziennikWypraw.IloscOdkrytych() == "2/4") {
+                Console.WriteLine("Masz już 3 odkryte pokoje. Został ostatni!");
+            } else if (dziennikWypraw.IloscOdkrytych() == "3/4") {
+                Console.WriteLine("Gratulacje! Znasz już całą mapę.");
+            }
+        }
         dziennikWypraw.Odwiedz(pokoj);
         dziennikWypraw.DodajWpis($"Wykonano ruch w {kierunek}");
+
         ZakonczTure();
         return new WynikOperacji(true, $"Wykonano ruch w {kierunek}.");
     }
@@ -104,13 +130,13 @@ public class Gra {
     public WynikOperacji Akcja(string? co) {
         if (CzyMoznaWykonac(co)) {
             dziennikWypraw.DodajWpis($"Wykonano akcję z {co}");
-            if(co == "karta"){
+            if (co == "karta") {
                 karta = true;
-            }else if(co == "bezpiecznik"){
+            } else if (co == "bezpiecznik") {
                 bezpiecznik = true;
-            }else if(co == "napraw"){
+            } else if (co == "napraw") {
                 zasilanie = true;
-            }else if(co == "wyjdz"){
+            } else if (co == "wyjdz") {
                 wygrana = true;
             }
             ZakonczTure();
