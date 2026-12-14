@@ -103,6 +103,17 @@ public class Gra {
 
     public WynikOperacji Akcja(string? co) {
         if (CzyMoznaWykonac(co)) {
+            dziennikWypraw.DodajWpis($"Wykonano akcję z {co}");
+            if(co == "karta"){
+                karta = true;
+            }else if(co == "bezpiecznik"){
+                bezpiecznik = true;
+            }else if(co == "napraw"){
+                zasilanie = true;
+            }else if(co == "wyjdz"){
+                wygrana = true;
+            }
+            ZakonczTure();
             return new WynikOperacji(true, $"Wykonano akcję z {co}");
         }
         return new WynikOperacji(false, $"Nie można wykonać akcji z {co}");
@@ -112,7 +123,6 @@ public class Gra {
         if (koniec == false) {
             if (co == "karta") {
                 if (pokoj == 1 && karta == false) {
-                    dziennikWypraw.DodajWpis($"Zebrano przedmiot {co}");
                     return true;
                 } else {
                     return false;
@@ -121,7 +131,6 @@ public class Gra {
 
             if (co == "bezpiecznik") {
                 if (pokoj == 2 && bezpiecznik == false && zasilanie == false) {
-                    dziennikWypraw.DodajWpis($"Zebrano przedmiot {co}");
                     return true;
                 } else {
                     return false;
@@ -130,35 +139,23 @@ public class Gra {
 
             if (co == "napraw") {
                 if (pokoj == 3 && bezpiecznik == true && zasilanie == false) {
-                    dziennikWypraw.DodajWpis($"Naprawiono skrzynkę z bezpiecznikami");
                     return true;
                 } else {
                     return false;
                 }
             }
-        } else {
-            // Console.WriteLine("Brak energii.");
         }
 
         if (co == "wyjdz") {
             if (pokoj == 4 && karta && zasilanie) {
-                wygrana = true;
-                koniec = true;
-                // movesCounter += 1;
-                dziennikWypraw.DodajWpis($"Gracz wyszedł z serwerowni");
                 return true;
-                // ZakonczTure();
             } else if (pokoj != 4) {
-                // Console.WriteLine("Tutaj nie ma wyjscia.");
                 return false;
             } else if (pokoj == 4 && karta == false && zasilanie == false) {
-                // Console.WriteLine("Nie posiadasz karty oraz zasilanie nie jest wlaczone.");
                 return false;
             } else if (pokoj == 4 && karta == false) {
-                // Console.WriteLine("Nie posiadasz karty.");
                 return false;
             } else if (pokoj == 4 && zasilanie == false) {
-                // Console.WriteLine("Zasilanie nie jest wlaczone.");
                 return false;
             }
         }
