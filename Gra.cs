@@ -15,6 +15,7 @@ public class Gra {
     WynikOperacji wynikOperacji = new WynikOperacji(false, "");
     public Gra(int energiaPoczatkowa = 10) {
         if (energiaPoczatkowa < 1) energiaPoczatkowa = 10;
+        EnergiaPoczatkowa = energiaPoczatkowa;
         Start();
     }
 
@@ -58,9 +59,9 @@ public class Gra {
         private set { wygrana = value; }
     }
 
-    void Start() {
+    public void Start() {
         pokoj = 1;
-        energia = energiaPoczatkowa;
+        energia = EnergiaPoczatkowa;
         karta = false;
         bezpiecznik = false;
         zasilanie = false;
@@ -69,55 +70,35 @@ public class Gra {
         dziennikWypraw.Reset();
     }
 
+    private void ZakonczTure() {
+        energia = energia - 1;
+        if (wygrana) {
+            koniec = true;
+        } else if (energia <= 0) {
+            koniec = true;
+        }
+    }
+
     public WynikOperacji Idz(string? kierunek) {
-        if (kierunek != "lewo" && kierunek != "prawo") {
-            return new WynikOperacji(false, "Nieprawidłowy kierunek!! Energia nie została zabrana.");
+        if (!CzyMoznaIsc(kierunek)) {
+            return new WynikOperacji(false, "Nie można wykonać tego ruchu.");
         }
-        if (koniec) {
-            Console.WriteLine("Koniec gry");
-            // return;
-        }
-        int nastepnyPokoj = pokoj;
-        if (kierunek == "prawo") {
-            nastepnyPokoj += 1;
-        } else if (kierunek == "lewo") {
-            nastepnyPokoj -= 1;
-        }
-        if (nastepnyPokoj == 5 && kierunek == "prawo" || nastepnyPokoj == 0 && kierunek == "lewo") {
-            Console.WriteLine("Udzerzyłeś w ściane!!! Energia nie zostala zabrana.");
-            return new WynikOperacji(false, "Nieprawidłowy kierunek!! Energia nie została zabrana.");
-        }
+
+        int nastepnyPokoj = kierunek == "prawo" ? pokoj + 1 : pokoj - 1;
         pokoj = nastepnyPokoj;
-
-        if (dziennikWypraw.CzyOdwiedzono(pokoj) == false) {
-            if (dziennikWypraw.IloscOdkrytych() == "1/4") {
-                Console.WriteLine("To już Twój drugi odkryty pokój. Robisz postępy!");
-            } else if (dziennikWypraw.IloscOdkrytych() == "2/4") {
-                Console.WriteLine("Masz już 3 odkryte pokoje. Został ostatni!");
-            } else if (dziennikWypraw.IloscOdkrytych() == "3/4") {
-                Console.WriteLine("Gratulacje! Znasz już całą mapę.");
-            }
-        }
-
         dziennikWypraw.Odwiedz(pokoj);
         dziennikWypraw.DodajWpis($"Wykonano ruch w {kierunek}");
-        return new WynikOperacji(true, $"Wykonanu ruch w {kierunek}");
+        ZakonczTure();
+        return new WynikOperacji(true, $"Wykonano ruch w {kierunek}.");
     }
 
     public bool CzyMoznaIsc(string? kierunek) {
-        if (koniec == true) {
+        if (koniec || (kierunek != "prawo" && kierunek != "lewo")) {
             return false;
         }
-        if (pokoj == 1 && kierunek != "prawo") {
-            return false;
-        }
-        if (pokoj == 4 && kierunek != "lewo") {
-            return false;
-        }
-        if (kierunek != "prawo" && kierunek != "lewo") {
-            return false;
-        }
-        return true;
+
+        int nastepnyPokoj = kierunek == "prawo" ? pokoj + 1 : pokoj - 1;
+        return nastepnyPokoj >= 1 && nastepnyPokoj <= 4;
     }
 
     public WynikOperacji Akcja(string? co) {
