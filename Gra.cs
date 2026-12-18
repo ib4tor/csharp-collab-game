@@ -1,4 +1,3 @@
-
 public class Gra {
     private const int MaksEnergia = 10;
     private int energiaPoczatkowa;
@@ -38,6 +37,10 @@ public class Gra {
     public bool Karta {
         get { return karta; }
         private set { karta = value; }
+    }
+
+    public string[] Pokoje {
+        get { return pokoje; }
     }
 
     public bool Bezpiecznik {
@@ -107,38 +110,14 @@ public class Gra {
         }
     }
 
-    //     void Status() {
-    //     Console.WriteLine("Pokoj: " + pokoj);
-    //     Console.WriteLine("Odkryte pokoje: " + dziennikWypraw.IloscOdkrytych());
-    //     Console.WriteLine("Ilosc krokow: " + movesCounter);
-    //     Console.WriteLine("Energia: " + EnergiaPasek());
-    //     Console.WriteLine(listaPostepu());
-    //     Console.WriteLine(progresPasek());
-    //     Console.WriteLine("Energia: " + EnergiaPasek() + " - " + OcenaEnergii(energia));
-    //     Console.WriteLine("Karta: " + karta);
-    //     Console.WriteLine("Bezpiecznik: " + bezpiecznik);
-    //     Console.WriteLine("Zasilanie: " + zasilanie);
-    //     Console.WriteLine("Koniec: " + koniec);
-    //     Console.WriteLine("Wygrana: " + wygrana);
-    // }
-
     public WynikOperacji Idz(string? kierunek) {
         if (!CzyMoznaIsc(kierunek)) {
             return new WynikOperacji(false, "Nie można wykonać tego ruchu.");
         }
 
-
         int nastepnyPokoj = kierunek == "prawo" ? pokoj + 1 : pokoj - 1;
         pokoj = nastepnyPokoj;
-        if (dziennikWypraw.CzyOdwiedzono(pokoj) == false) {
-            if (dziennikWypraw.IloscOdkrytych() == "1/4") {
-                Console.WriteLine("To już Twój drugi odkryty pokój. Robisz postępy!");
-            } else if (dziennikWypraw.IloscOdkrytych() == "2/4") {
-                Console.WriteLine("Masz już 3 odkryte pokoje. Został ostatni!");
-            } else if (dziennikWypraw.IloscOdkrytych() == "3/4") {
-                Console.WriteLine("Gratulacje! Znasz już całą mapę.");
-            }
-        }
+
         dziennikWypraw.Odwiedz(pokoj);
         dziennikWypraw.DodajWpis($"Wykonano ruch w {kierunek}");
         movesCounter += 1;
