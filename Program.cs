@@ -2,7 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 // WSPOLNY KONTRAKT. Wszystkie dane inicjalizujemy przed Start().
 const int MAKS_ENERGIA = 10;
-int pokoj = 1;
+// int pokoj = 1;
 int energia = MAKS_ENERGIA;
 bool karta = false;
 bool bezpiecznik = false;
@@ -40,20 +40,20 @@ Gra gra = new Gra();
 // }
 
 void Podsumowanie() {
-    PokazOdkrycia();
-    Dziennik(false);
+    // PokazOdkrycia();
+    gra.Dziennik();
 }
 
 void PokazOdkrycia() {
     for (int i = 1; i <= 4; i++) {
-        if (gra.dziennikWypraw.CzyOdwiedzono(i)) {
+        if (gra.CzyOdwiedzono(i)) {
             Console.WriteLine($"{i} {pokoje[i - 1]}");
         }
     }
-    Console.WriteLine($"Odkryte: {gra.dziennikWypraw.IloscOdkrytych()}");
-    if (gra.dziennikWypraw.IloscOdkrytych() == "2/4") {
+    Console.WriteLine($"Odkryte: {gra.IloscOdkrytych()}");
+    if (gra.IloscOdkrytych() == "2/4") {
         Console.WriteLine("Odkryto połowę mapy.");
-    } else if (gra.dziennikWypraw.IloscOdkrytych() == "4/4") {
+    } else if (gra.IloscOdkrytych() == "4/4") {
         Console.WriteLine("Odkryto całą mapę.");
     }
 }
@@ -80,6 +80,10 @@ void PokazOdkrycia() {
 //     return bar;
 // }
 
+
+void Dziennik() {
+    Console.Write(gra.Dziennik());
+}
 // string listaPostepu() {
 //     char marker = '*';
 //     char kartaMarker = karta ? marker : ' ';
@@ -91,26 +95,18 @@ void PokazOdkrycia() {
 //     return $"[{kartaMarker}] znaleziono kartę\n[{bezpiecznikMarker}] znaleziono bezpiecznik\n[{zasilanieMarker}] przywrócono zasilanie\n[{wygranaMarker}] Wygrana!";
 // }
 
-void Dziennik(bool sort) {
-    // wypisz 3 ostatnie wpisy
-    if (gra.dziennikWypraw.LiczbaWpisow == 0) {
-        Console.WriteLine("Historia jest pusta. Brak wpisów.");
-    } else {
-        if (sort) {
-            for (int i = 3; i >= 0; i--) {
-                if (gra.dziennikWypraw.LiczbaWpisow >= i + 1) {
-                    Console.WriteLine($"{dziennikWypraw.PobierzWpis(i)}");
-                }
-            }
-        } else {
-            for (int i = 0; i < 3; i++) {
-                if (gra.dziennikWypraw.LiczbaWpisow >= i + 1) {
-                    Console.WriteLine($"{i + 1}. {gra.dziennikWypraw.PobierzWpis(i)}");
-                }
-            }
-        }
-    }
-}
+// void Dziennik() {
+//     // wypisz 3 ostatnie wpisy
+//     if (gra.dziennikWypraw.LiczbaWpisow == 0) {
+//         Console.WriteLine("Historia jest pusta. Brak wpisów.");
+//     } else {
+//         for (int i = 0; i < 3; i++) {
+//             if (gra.dziennikWypraw.LiczbaWpisow >= i + 1) {
+//                 Console.WriteLine($"{i + 1}. {gra.dziennikWypraw.PobierzWpis(i)}");
+//             }
+//         }
+//     }
+// }
 
 Start();
 while (true) {
@@ -133,10 +129,10 @@ while (true) {
 
     switch (polecenie) {
         case "start": {
-            gra.Start(); 
-            Start();
-            break;
-        }
+                gra.Start();
+                Start();
+                break;
+            }
         case "pomoc": Pomoc(); break;
         case "status": Status(); break;
         case "mapa": Mapa(); break;
@@ -148,8 +144,7 @@ while (true) {
         case "napraw": gra.Akcja("napraw"); break;
         case "wyjdz": gra.Akcja("wyjdz"); break;
         case "odkrycia": PokazOdkrycia(); break;
-        case "dziennik": Dziennik(false); break;
-        case "dziennik2": Dziennik(true); break;
+        case "dziennik": Dziennik(); break;
         case "podsumowanie": Podsumowanie(); break;
         default: Console.WriteLine("Nieznane polecenie. Wpisz pomoc."); break;
     }
@@ -169,7 +164,7 @@ void Start() {
     Console.WriteLine("Administrator napisal: u mnie dziala. Drzwi twierdza inaczej.");
     Console.WriteLine("Masz " + MAKS_ENERGIA + " energii. Wpisz pomoc. Koniec zamyka program.");
     Rozejrzyj();
-    Console.WriteLine("Odkryto nowy pokój!!! Witaj w " + pokoje[pokoj - 1]);
+    Console.WriteLine("Odkryto nowy pokój!!! Witaj w " + pokoje[gra.Pokoj - 1]);
 }
 
 // void ZakonczTure() {
@@ -187,7 +182,7 @@ void Start() {
 
 void Status() {
     Console.WriteLine("Pokoj: " + gra.Pokoj);
-    Console.WriteLine("Odkryte pokoje: " + gra.dziennikWypraw.IloscOdkrytych());
+    Console.WriteLine("Odkryte pokoje: " + gra.IloscOdkrytych());
     Console.WriteLine("Ilosc krokow: " + gra.MovesCounter);
     Console.WriteLine("Energia: " + gra.EnergiaPasek());
     Console.WriteLine(gra.listaPostepu());
@@ -244,15 +239,16 @@ void Mapa() {
         string space = "";
         for (int s = 0; s <= i - 1; s++) { space += "  "; }
         string marker = "";
-        if (pokoj == i) { marker = "<-- jesteś tutaj"; }
+        if (gra.Pokoj == i) { marker = "<-- jesteś tutaj"; }
         string visitedMarker = "[ ]";
-        if (dziennikWypraw.CzyOdwiedzono(i)) { visitedMarker = "[*]"; }
+        if (gra.CzyOdwiedzono(i)) { visitedMarker = "[*]"; }
         Console.WriteLine(space + " " + visitedMarker + " " + NazwaPokoju(i) + " " + marker);
     }
     Console.WriteLine($"\n----- L E G E N D A -----\n[ ] - nieodkryty pokój\n[*] - odkryty pokój\n<-- - aktualna lokalizacja");
 }
 
 void Rozejrzyj() {
+    int pokoj = gra.Pokoj;
     Console.WriteLine("Jestes w: " + NazwaPokoju(pokoj));
     if (pokoj == 1) {
         Console.WriteLine($"Następny pokój: {NazwaPokoju(pokoj + 1)}");
@@ -278,7 +274,7 @@ void Rozejrzyj() {
         if (zasilanie) Console.WriteLine("zasilanie włączone");
         if (!zasilanie) Console.WriteLine("zasilanie wyłączone");
     } else if (pokoj == 4) {
-        Console.WriteLine("przypomnij kartę i prąd");
+        Console.WriteLine("zbierz kartę i napraw zasilanie");
     }
 }
 

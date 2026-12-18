@@ -12,7 +12,7 @@ public class Gra {
     private int movesCounter;
 
     private string[] pokoje = { "Recepcja", "Magazyn", "Serwerownia", "Wyjscie" };
-    public DziennikWypraw dziennikWypraw = new DziennikWypraw();
+    private DziennikWypraw dziennikWypraw = new DziennikWypraw();
     WynikOperacji wynikOperacji = new WynikOperacji(false, "");
     public Gra(int energiaPoczatkowa = 10) {
         if (energiaPoczatkowa < 1) energiaPoczatkowa = 10;
@@ -75,6 +75,27 @@ public class Gra {
         wygrana = false;
         movesCounter = 0;
         dziennikWypraw.Reset();
+    }
+
+    public bool CzyOdwiedzono(int numer) {
+        return dziennikWypraw.CzyOdwiedzono(numer);
+    }
+
+    public string IloscOdkrytych() {
+        return dziennikWypraw.IloscOdkrytych();
+    }
+    public string Dziennik() {
+        string wpis = "";
+        if (dziennikWypraw.LiczbaWpisow == 0) {
+            return "Historia jest pusta. Brak wpisów.\n";
+        } else {
+            for (int i = 0; i < 3; i++) {
+                if (dziennikWypraw.LiczbaWpisow >= i + 1) {
+                    wpis += $"{i + 1}. {dziennikWypraw.PobierzWpis(i)}\n";
+                }
+            }
+            return wpis;
+        }
     }
 
     private void ZakonczTure() {
