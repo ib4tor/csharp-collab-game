@@ -9,9 +9,10 @@ public class Gra {
     private bool zasilanie;
     private bool koniec;
     private bool wygrana;
+    private int movesCounter;
 
     private string[] pokoje = { "Recepcja", "Magazyn", "Serwerownia", "Wyjscie" };
-    DziennikWypraw dziennikWypraw = new DziennikWypraw();
+    public DziennikWypraw dziennikWypraw = new DziennikWypraw();
     WynikOperacji wynikOperacji = new WynikOperacji(false, "");
     public Gra(int energiaPoczatkowa = 10) {
         if (energiaPoczatkowa < 1) energiaPoczatkowa = 10;
@@ -59,6 +60,11 @@ public class Gra {
         private set { wygrana = value; }
     }
 
+    public int MovesCounter {
+        get { return movesCounter; }
+        private set { movesCounter = value; }
+    }
+
     public void Start() {
         pokoj = 1;
         energia = EnergiaPoczatkowa;
@@ -67,6 +73,7 @@ public class Gra {
         zasilanie = false;
         koniec = false;
         wygrana = false;
+        movesCounter = 0;
         dziennikWypraw.Reset();
     }
 
@@ -113,6 +120,7 @@ public class Gra {
         }
         dziennikWypraw.Odwiedz(pokoj);
         dziennikWypraw.DodajWpis($"Wykonano ruch w {kierunek}");
+        movesCounter += 1;
 
         ZakonczTure();
         return new WynikOperacji(true, $"Wykonano ruch w {kierunek}.");
@@ -136,6 +144,7 @@ public class Gra {
                 bezpiecznik = true;
             } else if (co == "napraw") {
                 zasilanie = true;
+                bezpiecznik = false;
             } else if (co == "wyjdz") {
                 wygrana = true;
             }
@@ -186,5 +195,61 @@ public class Gra {
             }
         }
         return false;
+    }
+
+    public string progresPasek() {
+        int count = 0;
+        if (wygrana) {
+            count++;
+        }
+        if (zasilanie) {
+            count += 2;
+        }
+        if (bezpiecznik) {
+            count++;
+        }
+        if (karta) {
+            count++;
+        }
+        string bar = "progres: ";
+        for (int i = 0; i < count; i++) {
+            bar += "#";
+        }
+
+        return bar;
+    }
+
+    public string listaPostepu() {
+        char marker = '*';
+        char kartaMarker = karta ? marker : ' ';
+        char bezpiecznikMarker = bezpiecznik ? marker : ' ';
+        if (!bezpiecznik && zasilanie) bezpiecznikMarker = marker;
+        char zasilanieMarker = zasilanie ? marker : ' ';
+        char wygranaMarker = wygrana ? marker : ' ';
+
+        return $"[{kartaMarker}] znaleziono kartę\n[{bezpiecznikMarker}] znaleziono bezpiecznik\n[{zasilanieMarker}] przywrócono zasilanie\n[{wygranaMarker}] Wygrana!";
+    }
+
+    public string EnergiaPasek() {
+        string bar = "[";
+        for (int i = 0; i < energia; i++) {
+            bar += '#';
+        }
+        for (int i = 0; i < MaksEnergia - energia; i++) {
+            bar += "_";
+        }
+        return bar + "]";
+    }
+    public string OcenaEnergii(int wartosc) {
+        if (wartosc > MaksEnergia || wartosc < 0) return "Nieprawidłowa wartość";
+        if (wartosc >= 7) {
+            return "Duży zapas";
+        } else if (wartosc >= 4) {
+            return "Uważaj na zbędne ruchy";
+        } else if (wartosc >= 1) {
+            return "Niski zapas";
+        } else {
+            return "Brak energii";
+        }
     }
 }
