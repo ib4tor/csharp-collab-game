@@ -127,9 +127,7 @@ public class Gra {
     }
 
     public bool CzyMoznaIsc(string? kierunek) {
-        if (koniec || (kierunek != "prawo" && kierunek != "lewo")) {
-            return false;
-        }
+        if (koniec || (kierunek != "prawo" && kierunek != "lewo")) return false;
 
         int nastepnyPokoj = kierunek == "prawo" ? pokoj + 1 : pokoj - 1;
         return nastepnyPokoj >= 1 && nastepnyPokoj <= 4;
@@ -154,7 +152,7 @@ public class Gra {
         return new WynikOperacji(false, $"Nie można wykonać akcji z {co}");
     }
 
-    bool CzyMoznaWykonac(string? co) {
+    public bool CzyMoznaWykonac(string? co) {
         if (koniec == false) {
             if (co == "karta") {
                 if (pokoj == 1 && karta == false) {

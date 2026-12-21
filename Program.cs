@@ -81,6 +81,7 @@ while (true) {
         case "odkrycia": PokazOdkrycia(); break;
         case "dziennik": Dziennik(); break;
         case "podsumowanie": Podsumowanie(); break;
+        case "mozliwe": Mozliwe(); break;
         default: Console.WriteLine("Nieznane polecenie. Wpisz pomoc."); break;
     }
 }
@@ -90,6 +91,47 @@ void Wyjdz() {
         Console.WriteLine("GRATULACJE!!! Opuszczono serwerownie. Koniec gry.");
     } else {
         Console.WriteLine("Nie można jeszcze opuścić serwerowni.");
+    }
+}
+
+void Mozliwe() {
+    int licznik = 0;
+    string tresc = "";
+    if (gra.CzyMoznaIsc("prawo")) {
+        if (licznik != 0) tresc += "\n";
+        licznik++;
+        tresc += " - prawo";
+    }
+    if (gra.CzyMoznaIsc("lewo")) {
+        if (licznik != 0) tresc += "\n";
+        licznik++;
+        tresc += " - lewo";
+    }
+    if (gra.CzyMoznaWykonac("karta")) {
+        if (licznik != 0) tresc += "\n";
+        licznik++;
+        tresc += " - karta";
+    }
+    if (gra.CzyMoznaWykonac("bezpiecznik")) {
+        if (licznik != 0) tresc += "\n";
+        licznik++;
+        tresc += " - bezpiecznik";
+    }
+    if (gra.CzyMoznaWykonac("napraw")) {
+        if (licznik != 0) tresc += "\n";
+        licznik++;
+        tresc += " - napraw";
+    }
+    if (gra.CzyMoznaWykonac("wyjdz")) {
+        if (licznik != 0) tresc += "\n";
+        licznik++;
+        tresc += " - wyjdz";
+    }
+    if (licznik == 0) {
+        Console.WriteLine("Brak dostępnych czynności.");
+    } else {
+        Console.WriteLine("Dostępne czynności:");
+        Console.WriteLine(tresc);
     }
 }
 
@@ -144,8 +186,8 @@ void Pomoc() {
         Console.WriteLine("opis         - rozejrzenie się w aktualnym pokoju");
         Console.WriteLine("odkrycia     - odkryte pomieszczenia");
         Console.WriteLine("dziennik     - dziennik ostatnich udanych czynności");
-        Console.WriteLine("dziennik2    - dziennik ostatnich udanych czynności sortowany od najnowszych");
         Console.WriteLine("podsumowanie - podsumowanie twojej rozgrywki");
+        Console.WriteLine("mozliwe      - lista dostępnych czynności");
     } else if (dPomoc == "4") {
         Console.WriteLine("start        - nowa gra");
         Console.WriteLine("koniec       - zamknięcie programu (wyjście z gry)");
