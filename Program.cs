@@ -73,11 +73,23 @@ while (true) {
         case "karta": gra.Akcja("karta"); break;
         case "bezpiecznik": gra.Akcja("bezpiecznik"); break;
         case "napraw": gra.Akcja("napraw"); break;
-        case "wyjdz": gra.Akcja("wyjdz"); break;
+        case "wyjdz": {
+                gra.Akcja("wyjdz");
+                Wyjdz();
+                break;
+            }
         case "odkrycia": PokazOdkrycia(); break;
         case "dziennik": Dziennik(); break;
         case "podsumowanie": Podsumowanie(); break;
         default: Console.WriteLine("Nieznane polecenie. Wpisz pomoc."); break;
+    }
+}
+
+void Wyjdz() {
+    if (gra.Wygrana) {
+        Console.WriteLine("GRATULACJE!!! Opuszczono serwerownie. Koniec gry.");
+    } else {
+        Console.WriteLine("Nie można jeszcze opuścić serwerowni.");
     }
 }
 
